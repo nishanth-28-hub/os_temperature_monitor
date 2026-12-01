@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Temperature Monitoring System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": 179.25,
+      "left": 166.8,
+      "attrs": { "env": "micropython-20231005-v1.21.0" }
+    },
+    {
+      "type": "board-ds18b20",
+      "id": "temp1",
+      "top": -50,
+      "left": 180,
+      "attrs": { "temperature": "76.3" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 100,
+      "left": 220,
+      "attrs": { "value": "4700" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 180, "left": 250, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 180, "left": 170, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "temp1:VCC", "pico:3V3", "red", [ "v0" ] ],
+    [ "temp1:GND", "pico:GND.8", "black", [ "v0" ] ],
+    [ "temp1:DQ", "pico:GP2", "green", [ "v0" ] ],
+    [ "temp1:DQ", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "pico:3V3", "red", [ "v0" ] ],
+    [ "pico:GP15", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "pico:GND.8", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
